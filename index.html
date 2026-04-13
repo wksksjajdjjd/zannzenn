@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENARDOO - ZANZENPROMAX</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #0f121a;
+            --accent: #007cf0;
+            --accent-glow: #00dfd8;
+            --text: #ffffff;
+            --nav-bg: rgba(10, 15, 25, 0.95);
+        }
+
+        * { scroll-behavior: smooth; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            background-image: radial-gradient(circle at 50% 0%, #002244 0%, #050505 80%);
+        }
+
+        /* Nav Bar Premium (Fixed at Top) */
+        .nav-bar {
+            position: fixed;
+            top: 20px;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 124, 240, 0.3);
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn:active { color: var(--accent-glow); }
+        .nav-icon { display: block; font-size: 1rem; margin-bottom: 3px; }
+
+        /* Content Sections */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin-top: 100px; /* Jarak dari Nav */
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding-bottom: 100px;
+        }
+
+        .brand-header { text-align: center; margin-bottom: 20px; }
+        .brand-header h1 { font-size: 1.8rem; letter-spacing: 10px; margin: 0; color: var(--accent-glow); }
+        .brand-header p { font-size: 0.5rem; letter-spacing: 4px; opacity: 0.4; }
+
+        .module-card {
+            background: var(--card);
+            border: 1px solid rgba(0, 124, 240, 0.15);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        h3 { font-size: 0.7rem; letter-spacing: 3px; color: var(--accent); margin: 0 0 20px 0; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 10px; }
+
+        /* Calculator Styles */
+        .display-box { background: #000; padding: 25px; border-radius: 20px; margin-bottom: 20px; border-right: 3px solid var(--accent); text-align: right; }
+        .main-num { font-size: 2.2rem; font-weight: 200; color: var(--accent-glow); }
+        
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .calc-grid button { background: #161b22; border: none; color: white; padding: 18px; border-radius: 15px; cursor: pointer; font-size: 1rem; }
+        .calc-grid button:hover { background: var(--accent); }
+        .btn-op { color: var(--accent-glow); }
+
+        /* Input Styles */
+        input { width: 100%; padding: 16px; background: #000; border: 1px solid #222; color: var(--accent-glow); border-radius: 12px; margin-bottom: 15px; font-family: monospace; }
+        .res-text { background: rgba(0,0,0,0.4); padding: 12px; border-radius: 10px; font-size: 0.85rem; color: #aaa; min-height: 40px; border-left: 2px solid var(--accent); }
+        
+        .btn-action { width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <a href="#math-sec" class="nav-btn"><span class="nav-icon">▲</span>Math</a>
+        <a href="#bin-sec" class="nav-btn"><span class="nav-icon">⬢</span>Biner</a>
+        <a href="#parity-sec" class="nav-btn"><span class="nav-icon">●</span>Parity</a>
+        <a href="#wr-sec" class="nav-btn"><span class="nav-icon">⚔</span>WR ML</a>
+    </div>
+
+    <div class="container">
+        
+        <div class="brand-header">
+            <h1>ZENARDOO</h1>
+            <p>PRODUCTED BY ZANZENPROMAX</p>
+        </div>
+
+        <div id="math-sec" class="module-card">
+            <h3>01 // Calculus Engine</h3>
+            <div class="display-box">
+                <div class="main-num" id="calc-val">0</div>
+            </div>
+            <div class="calc-grid">
+                <button onclick="c.num('7')">7</button><button onclick="c.num('8')">8</button><button onclick="c.num('9')">9</button><button class="btn-op" onclick="c.op('/')">÷</button>
+                <button onclick="c.num('4')">4</button><button onclick="c.num('5')">5</button><button onclick="c.num('6')">6</button><button class="btn-op" onclick="c.op('*')">×</button>
+                <button onclick="c.num('1')">1</button><button onclick="c.num('2')">2</button><button onclick="c.num('3')">3</button><button class="btn-op" onclick="c.op('-')">-</button>
+                <button style="color:#ff5555" onclick="c.clear()">AC</button><button onclick="c.num('0')">0</button>
+                <button style="grid-column: span 2; background:var(--accent)" onclick="c.exec()">EXE</button>
+            </div>
+        </div>
+
+        <div id="bin-sec" class="module-card">
+            <h3>02 // Binary System</h3>
+            <input type="number" id="dec-input" placeholder="Decimal to Binary..." oninput="t.toBin()">
+            <div class="res-text" id="bin-res">Result: 0000 0000</div>
+        </div>
+
+        <div id="parity-sec" class="module-card">
+            <h3>03 // Parity Guardian</h3>
+            <input type="text" id="par-input" placeholder="Input binary stream..." oninput="t.parity()">
+            <div class="res-text" id="par-res">Waiting for data...</div>
+        </div>
+
+        <div id="wr-sec" class="module-card">
+            <h3>04 // Mobile Legends WR</h3>
+            <input type="number" id="ml-match" placeholder="Total Pertandingan">
+            <input type="number" id="ml-wr" placeholder="Win Rate saat ini (%)">
+            <input type="number" id="ml-target" placeholder="Target Win Rate (%)">
+            <button class="btn-action" onclick="t.calcWR()">ANALYZE WINRATE</button>
+            <div class="res-text" id="wr-res" style="margin-top:15px;">Result will appear here.</div>
+        </div>
+
+        <p style="text-align:center; font-size:0.5rem; opacity:0.2; letter-spacing:2px;">ZENARDOO v7.0 // ZANZENPROMAX SYSTEMS</p>
+    </div>
+
+    <script>
+        const c = {
+            v: "", p: "", o: null,
+            num(n) { this.v += n; this.up(); },
+            clear() { this.v = ""; this.p = ""; this.o = null; this.up(); },
+            op(m) { this.p = this.v; this.v = ""; this.o = m; },
+            exec() { let r = eval(`${this.p}${this.o}${this.v}`); this.v = r.toString(); this.up(); },
+            up() { document.getElementById('calc-val').innerText = this.v || "0"; }
+        };
+
+        const t = {
+            toBin() {
+                let v = document.getElementById('dec-input').value;
+                document.getElementById('bin-res').innerText = "Result: " + (parseInt(v || 0) >>> 0).toString(2);
+            },
+            parity() {
+                let v = document.getElementById('par-input').value;
+                let n = (v.match(/1/g) || []).length;
+                document.getElementById('par-res').innerText = `Bit 1: ${n} | Parity: ${n % 2 === 0 ? 'EVEN' : 'ODD'}`;
+            },
+            calcWR() {
+                let m = parseInt(document.getElementById('ml-match').value);
+                let w = parseFloat(document.getElementById('ml-wr').value);
+                let t = parseFloat(document.getElementById('ml-target').value);
+                let currentWin = Math.round(m * (w/100));
+                let x = (t * m - 100 * currentWin) / (100 - t);
+                let winNeeded = Math.ceil(x);
+                document.getElementById('wr-res').innerText = winNeeded > 0 ? 
+                    `Butuh ${winNeeded} WIN beruntun tanpa kalah.` : "Target sudah tercapai!";
+            }
+        };
+    </script>
+</body>
+</html>
